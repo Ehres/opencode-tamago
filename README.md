@@ -361,3 +361,7 @@ Each folder's tests sit in its `__tests__/`.
 
 `AGENTS.md` holds the rules for changing the plugin, `CONTEXT.md` the
 vocabulary, and `IDEAS.md` the backlog of things it could do next.
+
+## License
+
+[MIT](LICENSE)
