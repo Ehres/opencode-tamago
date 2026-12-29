@@ -8,7 +8,7 @@ ones hatch.
 
 The sprite appears alone, centred, in the sidebar footer of a session, and
 beside its name and stage in the card and bestiary dialogs. Each OpenCode
-session has its own mood, tinting and animating the sprite to show it.
+session has its own mood, and the sprite shows it by its eyes and its movement.
 Subagent sessions never drive it: their tools still earn XP, their prompts do
 not count. Activity follows the session:
 
@@ -29,9 +29,8 @@ own: a sensitive one stays hurt longer, an energetic one stays awake longer
 and animates faster. See "Who it is".
 
 Colors come from the species' own Palette, up to sixteen indexed colours
-with no light or dark variant to choose between. Idle, thinking and working
-leave it untouched; waiting, hurt and asleep tint it 45 % toward the theme's
-`warning`, `error` and `textMuted`. The draw badge and the pet's heart always
+with no light or dark variant to choose between, and no mood ever changes them.
+The draw badge and the pet's heart always
 use the theme's `warning` and `error`, whatever the species; the trait mark
 uses the theme colour its Trait names — six distinct ones across the six
 traits — falling back to `success` while no Trait is held.

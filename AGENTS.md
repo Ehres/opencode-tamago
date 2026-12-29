@@ -109,7 +109,7 @@ come from the dotfiles repository, where this plugin was born, say `tamago` or
 
 `bun test view shell` for the views and the shell (Bun compiles the Solid
 JSX; the frames are snapshots under `__snapshots__/`, and a changed snapshot
-is named in the commit): 46 tests, all passing.
+is named in the commit): 45 tests, all passing.
 
 The `DIALOG` test fixture is 33 rows tall: what the tallest card, four held
 Traits, needs beside a 16-row Sprite. OpenCode's `xlarge` dialog is as tall as

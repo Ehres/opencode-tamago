@@ -5,7 +5,7 @@ import { BADGE_SLOT } from "../../core/appearance/marks.ts";
 import { frameAt, heartFrame } from "../../core/appearance/sprites.ts";
 import type { Frame } from "../../core/appearance/pixels.ts";
 import { tamago } from "../../core/tamago.ts";
-import { Sprite, glyphOf, mixed } from "../sprite.tsx";
+import { Sprite, glyphOf } from "../sprite.tsx";
 import { ThemeProvider } from "../theme.tsx";
 import { OWNER } from "./fixtures.ts";
 import { frame as frameSnapshot, mount, trim } from "./render.tsx";
@@ -35,12 +35,6 @@ test("a bg is never set when the bottom pixel is transparent", () => {
 
 test("an empty cell is a space with no colour at all", () => {
   expect(glyphOf({ top: null, bottom: null })).toEqual({ glyph: " ", fg: null, bg: null });
-});
-
-test("mixing toward a colour by 0 keeps it, by 1 replaces it", () => {
-  expect(mixed("#000000", "#ffffff", 0)).toBe("#000000");
-  expect(mixed("#000000", "#ffffff", 1)).toBe("#ffffff");
-  expect(mixed("#000000", "#ffffff", 0.5)).toBe("#808080");
 });
 
 test("draws the frame of the Activity at the clock, and the heart while petted", async () => {

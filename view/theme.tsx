@@ -5,7 +5,7 @@ import type { JSX } from "@opentui/solid";
 import { createContext, useContext } from "solid-js";
 import type { ThemeColor } from "../core/appearance/marks.ts";
 
-/** Every colour a view paints with, under the names OpenCode 1 gave them: core's Trait marks and the Sprite's tints use these names. */
+/** Every colour a view paints with, under the names OpenCode 1 gave them: core's Trait marks use these names. */
 export type ThemeColors = Readonly<Record<ThemeColor | "text" | "textMuted" | "warning", RGBA>>;
 
 /** What a view reads. Read `theme.current.<color>` inside JSX so a theme switch repaints. */
