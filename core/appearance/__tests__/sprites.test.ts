@@ -246,6 +246,19 @@ test("no Expression is empty or missing, so a period is never zero and `open` is
   }
 });
 
+// No tint tells a mood apart any more, so the drawing has to. Sleeping is left out: its Z say it.
+test("waiting and hurt never draw what idle draws, at every Stage of every Species", () => {
+  for (const one of drawn) {
+    for (const { id: stage } of STAGES) {
+      for (const activity of ["waiting", "hurt"] as const) {
+        const beats = Array.from({ length: periodOf(one.id, stage, activity) }, (_, beat) => beat);
+        const told = beats.some((beat) => JSON.stringify(frameAt(one.id, stage, activity, beat)) !== JSON.stringify(frameAt(one.id, stage, "idle", beat)));
+        assert.ok(told, `${one.id}/${stage} looks idle while ${activity}`);
+      }
+    }
+  }
+});
+
 // heartFrame paints a 5-wide, HEART_HEIGHT-tall heart at (head.x - 2, head.y - HEART_HEIGHT), and
 // paint() does throw when that rectangle leaves the map. A head too high or too near an edge would
 // therefore take the window down on a pet, which is why this is checked on the table, not at render.

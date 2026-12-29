@@ -45,7 +45,7 @@ haut, parce que la ligne au-dessus est le trait du sourcil : fermé, il s'étein
 en rouge sombre (`4`) ; la douleur le fait virer au rouge (`b`) ; content, il
 brille (`9`) ; songeur, rêveur ou sarcastique, il pâlit (`5`, `6`, `7`). Les yeux de l'adult ne
 glissent pas non plus de côté quand il attend : ils sont au bord du visage, et
-en sortiraient. Ils y passent du doré au doré sombre (`8`). L'elder n'a qu'un
+en sortiraient. Ils y pulsent du doré au jaune pâle (`e`). L'elder n'a qu'un
 œil visible, de profil, et déclare une seule ancre `eye`.
 
 ## Palette

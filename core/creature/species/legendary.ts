@@ -252,8 +252,8 @@ export const LEGENDARY: readonly SpeciesDef[] = [
           waiting: [
             [],
             [
-              { at: "left_eye", pixels: [".", "8"] },
-              { at: "right_eye", pixels: [".", "8"] },
+              { at: "left_eye", pixels: [".", "e"] },
+              { at: "right_eye", pixels: [".", "e"] },
             ],
           ],
           hurt: [

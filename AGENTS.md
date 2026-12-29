@@ -105,7 +105,7 @@ come from the dotfiles repository, where this plugin was born, say `tamago` or
 ## Verify
 
 `pnpm test` runs `node --test` over core, the adapter and `scripts/__tests__`
-(the PNG importer and the eye tool): 534 tests, all passing.
+(the PNG importer and the eye tool): 535 tests, all passing.
 
 `bun test view shell` for the views and the shell (Bun compiles the Solid
 JSX; the frames are snapshots under `__snapshots__/`, and a changed snapshot
