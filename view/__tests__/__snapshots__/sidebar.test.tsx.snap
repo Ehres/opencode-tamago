@@ -38,13 +38,12 @@ exports[`hurt egg: draws the egg, no mood or xp text 1`] = `
              ▀▀▀▀▀▀▀▀▀"
 `;
 
-exports[`a Bubble sits above the sprite; petting changes the drawn sprite 1`] = `
-"             ▄▀▀▀▀▀▀▀▀▄
-            ███May I?███▄
-             ▀▀▀▀███▀▀▀█▀
-               ▀▀▀▀▀█▀▀
-           ▄▄    ▄█▄█▄    ▄▄   █▀█
-          █▀▀▀▀▄ ▀███▀ ▄▀▀▀▀█  ▀▀▀
+exports[`a Bubble sits above the sprite; petting puts a heart in its place 1`] = `
+"                 ▄█▄█▄
+                 ▀███▀
+                   ▀
+           ▄▄             ▄▄   █▀█
+          █▀▀▀▀▄ ▄▄▄▄▄ ▄▀▀▀▀█  ▀▀▀
           ███▀▀█▀██▀██▀█▀▀███
           █▀▀████▀███▀████▀██
           ▄▀████████████████▄
@@ -79,7 +78,7 @@ exports[`a pending Draw changes the drawn sprite; none without one 1`] = `
       ▀█▄▀▀▀▀█▀▀█▀▀▀█▀█▀▀▀▀"
 `;
 
-exports[`a sleeping creature wears its Z above it, until a pet or a Bubble takes their place 1`] = `
+exports[`a heart takes the place of the Bubble, the Bubble that of the Z, and nothing floats over an idle creature 1`] = `
 "                   ▄▄▄▄▄ ▀▀█▀
                      ▄▀  ▄█▄▄
                    ▄█▄▄▄

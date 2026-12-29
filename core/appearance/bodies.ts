@@ -4,7 +4,7 @@ import type { Motion } from "./motion.ts";
 
 export type Grown = Exclude<StageId, "egg">;
 
-/** Named points of a Body. `head` is required: the heart and the bubble tail read it. */
+/** Named points of a Body. `head` is required: what floats above and the bubble tail are aimed at it. */
 export type Anchors = { head: Point; [name: string]: Point };
 
 /**
@@ -14,7 +14,7 @@ export type Anchors = { head: Point; [name: string]: Point };
  * has two meanings.
  *
  * MARK_SLOT and BADGE_SLOT must stay transparent; every anchor the Species'
- * expressions name must exist here; `head` must leave room for the heart; a
+ * expressions name must exist here; `head` must lie on the canvas; a
  * `motion` rectangle must hold its region alone. sprites.test.ts enforces all
  * four — anchor names are strings, so this is where a missing one is caught.
  *

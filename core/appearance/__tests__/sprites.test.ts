@@ -8,7 +8,7 @@ import { MAP_ALPHABET, PIXEL_HEIGHT, SPRITE_HEIGHT, SPRITE_WIDTH, type Frame, ty
 import { EGG_PALETTE } from "../palette.ts";
 import type { Body } from "../bodies.ts";
 import { ERASE, type Expression, type Expressions } from "../expressions.ts";
-import { EGG_EXPRESSIONS, EGG_PIXELS, HEART_HEIGHT, expressionsOf, frameAt, heartFrame, periodOf } from "../sprites.ts";
+import { EGG_EXPRESSIONS, EGG_PIXELS, expressionsOf, frameAt, periodOf, petFrame } from "../sprites.ts";
 import { STAGES } from "../../career/stage.ts";
 import { ACTIVITIES } from "../../moment/session.ts";
 import type { SpeciesDef } from "../../creature/species.ts";
@@ -80,7 +80,7 @@ test("every index a map writes, and every index its expressions paint, has a col
   }
 });
 
-// Walks what is actually painted (every Activity's full period, and heartFrame for every
+// Walks what is actually painted (every Activity's full period, and petFrame for every
 // Temperament), not just the static map: the map alone cannot see the eye the expressions stamp
 // over it, which is exactly the defect that slipped through the first version of this test.
 test("the egg's painted Frame never reads a Species' palette", () => {
@@ -102,9 +102,9 @@ test("the egg's painted Frame never reads a Species' palette", () => {
     }
   }
   for (const temperament of TEMPERAMENTS) {
-    for (const ink of inks(heartFrame(REFERENCE, "egg", temperament))) {
+    for (const ink of inks(petFrame(REFERENCE, "egg", temperament))) {
       if (typeof ink !== "number") continue;
-      assert.ok(ink >= 0 && ink < EGG_PALETTE.length, `egg heart/${temperament} paints index ${ink}, outside its own ${EGG_PALETTE.length} colours`);
+      assert.ok(ink >= 0 && ink < EGG_PALETTE.length, `egg pet/${temperament} paints index ${ink}, outside its own ${EGG_PALETTE.length} colours`);
     }
   }
 });
@@ -259,19 +259,13 @@ test("waiting and hurt never draw what idle draws, at every Stage of every Speci
   }
 });
 
-// heartFrame paints a 5-wide, HEART_HEIGHT-tall heart at (head.x - 2, head.y - HEART_HEIGHT), and
-// paint() does throw when that rectangle leaves the map. A head too high or too near an edge would
-// therefore take the window down on a pet, which is why this is checked on the table, not at render.
-test("every head anchor leaves room for the heart above it", () => {
+// What floats over a creature is aimed at its head's column, so the anchor has to be on the canvas.
+test("every head anchor is on the canvas", () => {
   for (const one of drawn) {
     for (const { id: stage } of STAGES) {
       if (stage === "egg") continue;
       const { head } = mapsOf(one.id)[stage].anchors;
-      assert.ok(head.y >= HEART_HEIGHT, `${one.id}/${stage} head at y=${head.y} leaves no room for the ${HEART_HEIGHT}-row heart`);
-      // And from below: the heart's rectangle ends at head.y, so a head past the last row takes
-      // paint() — and the window — down on a pet just as surely as a head too near the top.
-      assert.ok(head.y <= PIXEL_HEIGHT, `${one.id}/${stage} head at y=${head.y} is below the ${PIXEL_HEIGHT}-row canvas`);
-      assert.ok(head.x - 2 >= 0 && head.x + 3 <= SPRITE_WIDTH, `${one.id}/${stage} head at x=${head.x} pushes the heart off the canvas`);
+      assert.ok(head.x >= 0 && head.x < SPRITE_WIDTH && head.y >= 0 && head.y < PIXEL_HEIGHT, `${one.id}/${stage} head at ${head.x},${head.y}`);
     }
   }
 });
@@ -394,24 +388,23 @@ test("an unknown Species draws like the reference, prototype members included", 
   for (const id of ["nope", "constructor", "toString", "hasOwnProperty", "__proto__"]) {
     for (const { id: stage } of STAGES) {
       assert.equal(frameAt(id, stage, "idle", 0), frameAt(REFERENCE, stage, "idle", 0), `${id}/${stage}`);
-      assert.equal(heartFrame(id, stage, "stoic"), heartFrame(REFERENCE, stage, "stoic"), `${id}/${stage} heart`);
+      assert.equal(petFrame(id, stage, "stoic"), petFrame(REFERENCE, stage, "stoic"), `${id}/${stage} pet`);
     }
   }
 });
 
-test("a heart Frame keeps the size, wears the heart and the Temperament's eyes", () => {
+test("a pet Frame keeps the size and wears the Temperament's eyes", () => {
   for (const { id: stage } of STAGES) {
     for (const temperament of TEMPERAMENTS) {
-      const frame = heartFrame(REFERENCE, stage, temperament);
+      const frame = petFrame(REFERENCE, stage, temperament);
       assert.equal(frame.length, SPRITE_HEIGHT);
-      assert.ok(frame.some((row) => row.some((cell) => cell.top === "heart" || cell.bottom === "heart")), `${stage}/${temperament} heart`);
       // Index 4 is in the cat's own map at every Stage, so this only checks the sprite is still
-      // drawn under the heart; that the Temperament changes the eyes is the notEqual below.
+      // drawn; that the Temperament changes the eyes is the notEqual below.
       assert.ok(frame.some((row) => row.some((cell) => cell.top === 4 || cell.bottom === 4)), `${stage}/${temperament} sprite`);
-      assert.equal(heartFrame(REFERENCE, stage, temperament), frame, "cached");
+      assert.equal(petFrame(REFERENCE, stage, temperament), frame, "cached");
     }
   }
-  assert.notEqual(heartFrame("cat", "young", "cheerful"), heartFrame("cat", "young", "sarcastic"));
+  assert.notEqual(petFrame("cat", "young", "cheerful"), petFrame("cat", "young", "sarcastic"));
 });
 
 const BLANK = Array.from({ length: PIXEL_HEIGHT }, () => ".".repeat(SPRITE_WIDTH));
@@ -486,16 +479,16 @@ const OTHER_BODY20: Body = { ...BODY, pixels: bar(20), frames: undefined, anchor
 // only holds if the cache can tell two tables apart: keyed on the id and the Stage alone, whichever
 // table rendered first would serve its Frames to the other for the rest of the process — a test
 // passing against a map it never declared, which is the worst kind of green. Both cached entry
-// points are checked: frameAt and heartFrame build their keys separately.
+// points are checked: frameAt and petFrame build their keys separately.
 test("two tables holding the same Species id never share a cached Frame", () => {
   const mine = frameAt("test:framed", "adult", "idle", 0, undefined, false, TABLE);
   const theirs = frameAt("test:framed", "adult", "idle", 0, undefined, false, OTHER_TABLE);
   assert.notDeepEqual(mine, theirs, "two tables sharing an id must not share a Frame");
   assert.deepEqual(frameAt("test:framed", "adult", "idle", 0, undefined, false, TABLE), mine, "and each table keeps its own");
 
-  const mineHeart = heartFrame("test:framed", "adult", "stoic", undefined, false, TABLE);
-  const theirsHeart = heartFrame("test:framed", "adult", "stoic", undefined, false, OTHER_TABLE);
-  assert.notDeepEqual(mineHeart, theirsHeart, "the heart Frame keys on the table too");
+  const minePet = petFrame("test:framed", "adult", "stoic", undefined, false, TABLE);
+  const theirsPet = petFrame("test:framed", "adult", "stoic", undefined, false, OTHER_TABLE);
+  assert.notDeepEqual(minePet, theirsPet, "the pet Frame keys on the table too");
 });
 
 /** A bar on row 20 whose hurt erases the two pixels at the head: an eye closing by shrinking. */

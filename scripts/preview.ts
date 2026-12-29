@@ -5,9 +5,9 @@
 //   node scripts/preview.ts --png a.png b.png ...   raw PNGs side by side at real size, before any import
 //
 // A look is an Activity (idle, thinking, working, waiting, hurt, sleeping) or pet:<Temperament>,
-// the still Frame a pet holds under the heart. Stop --live with Ctrl-C.
+// the still Frame a pet holds. Stop --live with Ctrl-C.
 import { SPECIES, mapsOf, paletteOf } from "../core/creature/catalog.ts";
-import { expressionsOf, frameAt, headOf, heartFrame } from "../core/appearance/sprites.ts";
+import { expressionsOf, frameAt, headOf, petFrame } from "../core/appearance/sprites.ts";
 import { ACTIVITIES, type Activity } from "../core/moment/session.ts";
 import { TEMPERAMENTS, type Temperament } from "../core/creature/sheet.ts";
 import { basename } from "node:path";
@@ -23,15 +23,14 @@ const GLYPH = { both: "█", top: "▀", bottom: "▄", none: " " };
 const RESET = "\x1b[0m";
 
 /**
- * mark, badge and heart are never in a Species' Palette — the view layer
- * paints them from the OpenCode theme at render time. These three are
+ * mark and badge are never in a Species' Palette — the view layer
+ * paints them from the OpenCode theme at render time. These two are
  * stand-ins so the preview can still show where they land; they are not the
  * real colours.
  */
-const THEME_STAND_IN: Record<"mark" | "badge" | "heart", string> = {
+const THEME_STAND_IN: Record<"mark" | "badge", string> = {
   mark: "#e0af68",
   badge: "#bb9af7",
-  heart: "#f7768e",
 };
 
 function rgb(hex: string): readonly [number, number, number] {
@@ -51,7 +50,7 @@ function bg(hex: string): string {
 
 /** Magenta so an index with no colour behind it is visible rather than silent. */
 function colorOf(ink: Ink, palette: Palette): string {
-  if (ink === "mark" || ink === "badge" || ink === "heart") return THEME_STAND_IN[ink];
+  if (ink === "mark" || ink === "badge") return THEME_STAND_IN[ink];
   return palette[ink] ?? "#ff00ff";
 }
 
@@ -95,11 +94,11 @@ function pointLine(label: string, point: Point): string {
 /**
  * A short, readable summary of the anchors, the motion rectangles and the
  * expressions this Species declares, in place of a raw JSON dump. `head`
- * leads: the heart and the Bubble's tail are aimed at it.
+ * leads: what floats above and the Bubble's tail are aimed at it.
  */
 function summarize(id: string, stage: StageId): string {
   // The egg is the engine's own shared body, so only what a caller can reach is printed: its head,
-  // which the heart and the Bubble aim at, and the migrated table every egg is drawn with.
+  // which what floats above and the Bubble aim at, and the migrated table every egg is drawn with.
   if (stage === "egg") {
     return [
       "anchors: the shared egg's own, not this Species'",
@@ -130,7 +129,7 @@ const LOOK_NAMES: readonly string[] = [...ACTIVITIES, ...TEMPERAMENTS.map((one) 
 
 /** The Frame of one look at one tick, through the same functions the view calls. */
 function frameOf(id: string, stage: Grown, look: string, tick: number): Frame {
-  if (look.startsWith("pet:")) return heartFrame(id, stage, look.slice(4) as Temperament);
+  if (look.startsWith("pet:")) return petFrame(id, stage, look.slice(4) as Temperament);
   return frameAt(id, stage, look as Activity, tick);
 }
 

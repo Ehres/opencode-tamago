@@ -103,9 +103,9 @@ whatever the creature is called; its Name only appears in their descriptions:
 | `choose a trait`  | keeps one trait from the pending draw, if one is offered                                          |
 | `language`        | picks English or French, each named in its own language; the choice is remembered across launches |
 
-Petting counts nothing and changes nothing in the career. The heart is drawn
-the same way as the rest of the sprite: pixels, not a character, so nothing
-about it depends on the terminal's own column widths.
+Petting counts nothing and changes nothing in the career. The heart floats
+just above the head, drawn in pixels like the rest, and hides nothing of the
+creature; a bubble on screen comes back after it.
 
 At a milestone, today one per stage from `hatchling` on, the creature offers a
 draw of up to three traits and `choose a trait` keeps one; its description

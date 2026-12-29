@@ -6,8 +6,8 @@ import type { Tamago } from "../core/tamago.ts";
 import { Sprite } from "./sprite.tsx";
 
 /**
- * The Sprite, `margin` columns from the left, and what floats above it: a
- * Bubble, or the Z of its sleep. Without either the block does not exist, so
+ * The Sprite, `margin` columns from the left, and what floats above it: the
+ * heart of a pet, a Bubble, or the Z of its sleep. Without any the block does not exist, so
  * the footer keeps the Sprite's own height.
  */
 export function Portrait(props: {

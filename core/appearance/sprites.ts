@@ -3,7 +3,7 @@ import type { Anchors, Body } from "./bodies.ts";
 import { ERASE, expressionOf, idOf, petIdOf, type Expressions, type Look, type Point } from "./expressions.ts";
 import { BADGE, BADGE_SLOT, MARK, MARK_SLOT } from "./marks.ts";
 import { BLINK_EVERY, SWEEP, blinksAt, shift, sweepAt } from "./motion.ts";
-import { PIXEL_HEIGHT, SPRITE_WIDTH, pack, paint, type Frame, type Pattern } from "./pixels.ts";
+import { PIXEL_HEIGHT, SPRITE_WIDTH, pack, paint, type Frame } from "./pixels.ts";
 import type { Temperament } from "../creature/sheet.ts";
 import type { SpeciesDef, SpeciesId } from "../creature/species.ts";
 import type { StageId } from "../career/stage.ts";
@@ -84,13 +84,8 @@ const EGG: Body = {
   anchors: { head: { x: 15, y: 18 }, left_eye: { x: 11, y: 18 }, right_eye: { x: 17, y: 18 } },
 };
 
-/** How long the heart stays on the sprite after a pet. */
+/** How long a pet lasts: its eyes, and the heart above them. */
 export const PET_MS = 2_000;
-
-/** Rows the heart occupies above the head anchor. */
-export const HEART_HEIGHT = 5;
-/** The heart drawn over the head while petted. Pixels now, not a character. */
-const HEART: Pattern = [".#.#.", "#####", "#####", ".###.", "..#.."];
 
 /** The body to draw: the common egg, else the Species' map, else the reference's. */
 function body(species: SpeciesId, stage: StageId, table: readonly SpeciesDef[] = SPECIES): Body {
@@ -234,8 +229,8 @@ export function frameAt(
   return cached(key, () => build(body(species, stage, table), expression[beat] ?? [], wrapped, mark, badge));
 }
 
-/** The Sprite while petted: the Temperament's expression and a heart above the head. */
-export function heartFrame(
+/** The Sprite while petted: the Temperament's expression. Its heart floats above, in overhead.ts. */
+export function petFrame(
   species: SpeciesId,
   stage: StageId,
   temperament: Temperament,
@@ -243,14 +238,12 @@ export function heartFrame(
   badge = false,
   table: readonly SpeciesDef[] = SPECIES,
 ): Frame {
-  const key = `${keyOf(species, stage, table)}/heart/${temperament}/${mark ?? ""}/${badge}`;
+  const key = `${keyOf(species, stage, table)}/pet/${temperament}/${mark ?? ""}/${badge}`;
   return cached(key, () => {
     const one = body(species, stage, table);
     const expression = expressionOf(expressionsOf(species, stage, table), petIdOf(temperament));
     // The first Look only: a pet is one still Frame held for PET_MS, with no beat to alternate on.
     let rows: readonly string[] = stamp(one.pixels, one.anchors, expression[0] ?? []);
-    const head = one.anchors.head;
-    rows = paint(rows, { x: head.x - 2, y: head.y - HEART_HEIGHT, w: 5, h: HEART_HEIGHT }, HEART, "heart");
     const pattern = mark === undefined ? undefined : MARK[mark]?.pattern;
     if (pattern !== undefined) rows = paint(rows, MARK_SLOT, pattern, "mark");
     if (badge) rows = paint(rows, BADGE_SLOT, BADGE, "badge");

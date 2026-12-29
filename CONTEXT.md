@@ -339,8 +339,8 @@ that alternate to animate.
 
 **Anchor**:
 A named point of a Body — `head`, `left_eye`, whatever the creature has —
-that a Patch is pinned to. `head` is required: the heart and the Bubble's
-tail are aimed at it. A creature can have one eye or three; the engine knows
+that a Patch is pinned to. `head` is required: the heart, the Z and the
+Bubble's tail are aimed at it. A creature can have one eye or three; the engine knows
 only the names its Species uses.
 _Avoid_: eye rectangle (an eye is no longer a rectangle the engine owns)
 

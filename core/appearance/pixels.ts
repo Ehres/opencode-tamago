@@ -5,7 +5,7 @@ export const SPRITE_HEIGHT = 16;
 export const PIXEL_HEIGHT = SPRITE_HEIGHT * 2;
 
 /** What a pixel is: a colour of the Species' Palette, or something the engine paints. */
-export type Ink = number | "mark" | "badge" | "heart";
+export type Ink = number | "mark" | "badge";
 
 /**
  * One terminal cell: the pixel above and the pixel below, null where nothing is drawn. A Bubble's
@@ -22,10 +22,10 @@ export type Rect = { x: number; y: number; w: number; h: number };
 /** Transparent, then the sixteen palette indices. */
 export const MAP_ALPHABET = ".0123456789abcdef";
 
-/** The three characters the engine paints. A map never holds one. */
-export const PAINT_OF: Record<"mark" | "badge" | "heart", string> = { mark: "M", badge: "G", heart: "H" };
+/** The two characters the engine paints. A map never holds one. */
+export const PAINT_OF: Record<"mark" | "badge", string> = { mark: "M", badge: "G" };
 
-const PAINTED: Record<string, "mark" | "badge" | "heart"> = { M: "mark", G: "badge", H: "heart" };
+const PAINTED: Record<string, "mark" | "badge"> = { M: "mark", G: "badge" };
 
 function inkAt(rows: readonly string[], x: number, y: number): Ink | null {
   const char = rows[y]?.[x];

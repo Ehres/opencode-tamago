@@ -7,7 +7,7 @@ import { paletteOf } from "../core/creature/catalog.ts";
 import type { SpeciesId } from "../core/creature/species.ts";
 import type { Grown } from "../core/appearance/bodies.ts";
 import { EGG_PALETTE } from "../core/appearance/palette.ts";
-import { frameAt, heartFrame } from "../core/appearance/sprites.ts";
+import { frameAt, petFrame } from "../core/appearance/sprites.ts";
 import type { Cell, Frame, Ink } from "../core/appearance/pixels.ts";
 import { MARK, markOf } from "../core/appearance/marks.ts";
 import { frameIndex } from "../core/moment/cadence.ts";
@@ -64,8 +64,8 @@ export function Pixels<I>(props: { frame: Frame<I>; of: (ink: I) => RGBA | undef
 }
 
 /**
- * The Sprite of a Tamago for an Activity at a moment of the clock: the heart
- * while petted, else the Frame the Behavior's cadence lands on. Frames are
+ * The Sprite of a Tamago for an Activity at a moment of the clock: its
+ * content eyes while petted, else the Frame the Behavior's cadence lands on. Frames are
  * cached in core, so the memo hands back the same reference for the same
  * frame and a tick that changes nothing re-renders nothing. The colour an Ink
  * paints as is its own memo, computed once per Species and theme, never per
@@ -84,7 +84,7 @@ export function Sprite(props: {
     const t = props.tamago;
     const mark = markOf(t.traits);
     return props.heart
-      ? heartFrame(t.species.id, t.stage, t.temperament, mark, props.badge)
+      ? petFrame(t.species.id, t.stage, t.temperament, mark, props.badge)
       : frameAt(t.species.id, t.stage, props.activity, frameIndex(props.activity, props.clock, t.behavior), mark, props.badge);
   });
 
@@ -95,10 +95,9 @@ export function Sprite(props: {
     // and this is the one place that key becomes an RGBA.
     const marked = markOf(props.tamago.traits);
     const markColor = marked === undefined ? "success" : (MARK[marked]?.color ?? "success");
-    const painted: Record<"mark" | "badge" | "heart", RGBA> = {
+    const painted: Record<"mark" | "badge", RGBA> = {
       mark: props.theme[markColor],
       badge: props.theme.warning,
-      heart: props.theme.error,
     };
     return { of: (ink) => (typeof ink === "number" ? drawn[ink] : painted[ink]) };
   });

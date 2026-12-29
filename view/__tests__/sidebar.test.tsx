@@ -75,7 +75,7 @@ test("hurt egg: draws the egg, no mood or xp text", async () => {
   expect(shown).toMatchSnapshot();
 });
 
-test("a Bubble sits above the sprite; petting changes the drawn sprite", async () => {
+test("a Bubble sits above the sprite; petting puts a heart in its place", async () => {
   const bubble: Bubble = { cue: "permission", text: "May I?", since: 0, until: 5_000 };
   const render = (heart: boolean) =>
     frame(
@@ -88,7 +88,8 @@ test("a Bubble sits above the sprite; petting changes the drawn sprite", async (
     );
   const petted = await render(true);
   const notPetted = await render(false);
-  expect(petted).toContain("May I?");
+  expect(notPetted).toContain("May I?");
+  expect(petted).not.toContain("May I?");
   expect(petted).not.toContain("needs you");
   expect(petted).not.toBe(notPetted);
   expect(petted).toMatchSnapshot();
@@ -116,7 +117,7 @@ test("a pending Draw changes the drawn sprite; none without one", async () => {
   expect(withDraw).toMatchSnapshot();
 });
 
-test("a sleeping creature wears its Z above it, until a pet or a Bubble takes their place", async () => {
+test("a heart takes the place of the Bubble, the Bubble that of the Z, and nothing floats over an idle creature", async () => {
   const bubble: Bubble = { cue: "woke", text: "Already?", since: 0, until: 5_000 };
   const render = (activity: "sleeping" | "idle", heart: boolean, said?: Bubble) =>
     frame(
@@ -132,7 +133,10 @@ test("a sleeping creature wears its Z above it, until a pet or a Bubble takes th
   const asleep = await render("sleeping", false);
   expect(rows(asleep)).toBe(awake + 3);
   expect(asleep).toMatchSnapshot();
-  expect(rows(await render("sleeping", true))).toBe(awake);
+  const petted = await render("sleeping", true);
+  expect(rows(petted)).toBe(awake + 3);
+  expect(petted).not.toBe(asleep);
+  expect(await render("sleeping", true, bubble)).toBe(petted);
   expect(await render("sleeping", false, bubble)).toContain("Already?");
   expect(rows(await render("sleeping", false, bubble))).toBe(awake + 4);
 });

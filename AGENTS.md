@@ -55,8 +55,8 @@ come from the dotfiles repository, where this plugin was born, say `tamago` or
   style's, in `core/appearance/bubble.ts`, on the same terms as a Palette.
 - `sprites.test.ts` checks four things beyond the map format: an anchor named
   by an Expression but absent from a Body, a Patch that runs off the canvas
-  from its anchor, an Expression with no Look, and a head anchor with no room
-  for the heart above it. Anchor names are plain strings, not a closed union,
+  from its anchor, an Expression with no Look, and a head anchor off the
+  canvas. Anchor names are plain strings, not a closed union,
   so this test — not `tsc` — is where a typo in one is caught.
 - A `motion` rectangle (a tail, or an ears) must be at least 2 pixels wide, so
   `shift()` has a column to move its content into; its content must not sit
@@ -109,7 +109,7 @@ come from the dotfiles repository, where this plugin was born, say `tamago` or
 
 `bun test view shell` for the views and the shell (Bun compiles the Solid
 JSX; the frames are snapshots under `__snapshots__/`, and a changed snapshot
-is named in the commit): 45 tests, all passing.
+is named in the commit): 46 tests, all passing.
 
 The `DIALOG` test fixture is 33 rows tall: what the tallest card, four held
 Traits, needs beside a 16-row Sprite. OpenCode's `xlarge` dialog is as tall as

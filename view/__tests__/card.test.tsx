@@ -6,7 +6,7 @@ import { LanguageProvider } from "../language.tsx";
 import { ThemeProvider } from "../theme.tsx";
 import { BAR_WIDTH, DAY_MS, progress, sheetLines, traitLines } from "../../core/text/card.ts";
 import { EGG, OWNER } from "./fixtures.ts";
-import { frame } from "./render.tsx";
+import { DIALOG, frame } from "./render.tsx";
 import { TUI_THEME } from "./theme.ts";
 
 test("the card of an adult: title row, species, age, character, four bars, xp bar", async () => {
@@ -111,4 +111,21 @@ test("the card at four held Traits: every Trait's title, every Sheet bar and the
   expect(shown).toContain(progress(t, BAR_WIDTH, "en"));
   for (const line of sheetLines(t, "en")) expect(shown).toContain(line);
   for (const title of traitLines(t, "en")) expect(shown).toContain(title);
+});
+
+test("the tallest card stays whole while petted, three rows taller", async () => {
+  const picks = Object.fromEntries(
+    ["hardy", "proud", "watchful", "unshaken"].map((trait, i) => [`evolution:${["hatchling", "young", "adult", "elder"][i]}`, { trait, at: i }]),
+  );
+  const t = tamago({ ...OWNER, picks });
+  const shown = await frame(
+    () => (
+      <ThemeProvider theme={TUI_THEME}>
+        <CardView name="Tamago" tamago={t} clock={0} heart={true} now={OWNER.hatchedAt} />
+      </ThemeProvider>
+    ),
+    { ...DIALOG, height: DIALOG.height + 3 },
+  );
+  expect(shown).toContain(progress(t, BAR_WIDTH, "en"));
+  for (const line of [...sheetLines(t, "en"), ...traitLines(t, "en")]) expect(shown).toContain(line);
 });

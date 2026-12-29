@@ -2,6 +2,8 @@
 import type { JSX } from "@opentui/solid";
 import { Index, Show, createMemo } from "solid-js";
 import { BAR_WIDTH, age, progress, sheetLines, speciesLine, stageName, traitLines } from "../core/text/card.ts";
+import { SPRITE_WIDTH } from "../core/appearance/pixels.ts";
+import { headOf } from "../core/appearance/sprites.ts";
 import { fmt } from "../core/appearance/format.ts";
 import { describe } from "../core/text/character.ts";
 import { say } from "../core/language.ts";
@@ -9,12 +11,13 @@ import { MOOD_TEXT } from "../core/text/mood.ts";
 import type { Tamago } from "../core/tamago.ts";
 import { DialogFrame } from "./dialog.tsx";
 import { useLanguage } from "./language.tsx";
+import { OverheadView } from "./overhead.tsx";
 import { Sprite } from "./sprite.tsx";
 import { useTheme } from "./theme.tsx";
 
 /**
  * Everything a card shows under its title row, for any Tamago: the idle
- * Portrait (or the heart), Species and Rarity, Stage and XP, age, the
+ * Sprite (petted, under its heart), Species and Rarity, Stage and XP, age, the
  * Character, the Sheet bars, the XP bar. Everything is read from the Tamago
  * the shell derived from the Career.
  */
@@ -25,14 +28,19 @@ export function CardBody(props: { tamago: Tamago; clock: number; heart: boolean;
   return (
     <box flexDirection="column" gap={1}>
       <box flexDirection="row" gap={2}>
-        <Sprite
-          tamago={props.tamago}
-          activity="idle"
-          clock={props.clock}
-          heart={props.heart}
-          theme={theme.current}
-          badge={props.tamago.choices.length > 0}
-        />
+        <box flexDirection="column">
+          <Show when={props.heart}>
+            <OverheadView kind="heart" head={headOf(props.tamago.species.id, props.tamago.stage).x} width={SPRITE_WIDTH} />
+          </Show>
+          <Sprite
+            tamago={props.tamago}
+            activity="idle"
+            clock={props.clock}
+            heart={props.heart}
+            theme={theme.current}
+            badge={props.tamago.choices.length > 0}
+          />
+        </box>
         <box flexDirection="column" justifyContent="center">
           <text fg={theme.current.textMuted}>{speciesLine(props.tamago, language())}</text>
           <text fg={theme.current.textMuted}>

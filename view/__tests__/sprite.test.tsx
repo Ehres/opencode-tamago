@@ -2,7 +2,7 @@
 import { expect, test } from "bun:test";
 import { createSignal } from "solid-js";
 import { BADGE_SLOT } from "../../core/appearance/marks.ts";
-import { frameAt, heartFrame } from "../../core/appearance/sprites.ts";
+import { frameAt, petFrame } from "../../core/appearance/sprites.ts";
 import type { Frame } from "../../core/appearance/pixels.ts";
 import { tamago } from "../../core/tamago.ts";
 import { Sprite, glyphOf } from "../sprite.tsx";
@@ -37,7 +37,7 @@ test("an empty cell is a space with no colour at all", () => {
   expect(glyphOf({ top: null, bottom: null })).toEqual({ glyph: " ", fg: null, bg: null });
 });
 
-test("draws the frame of the Activity at the clock, and the heart while petted", async () => {
+test("draws the frame of the Activity at the clock, and the content eyes while petted", async () => {
   const [clock, setClock] = createSignal(0);
   const [heart, setHeart] = createSignal(false);
   const { frame } = await mount(
@@ -57,7 +57,7 @@ test("draws the frame of the Activity at the clock, and the heart while petted",
   setClock(adult.behavior.fastMs);
   expect(trim(await frame())).toBe(trim(plain(frameAt("cat", "adult", "working", 1))));
   setHeart(true);
-  expect(trim(await frame())).toBe(trim(plain(heartFrame("cat", "adult", adult.temperament))));
+  expect(trim(await frame())).toBe(trim(plain(petFrame("cat", "adult", adult.temperament))));
 });
 
 test("a held Trait marks the sprite's top-left cell", async () => {
