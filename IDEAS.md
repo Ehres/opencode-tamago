@@ -105,14 +105,21 @@ activité et par événement, choisies au hasard avec un cooldown. Exemples :
 
 Avantages : aucun coût, aucune latence, aucune fuite de contenu.
 
-**Génération LLM via `api.client`.** Comme Claude Buddy. Coût en tokens et
-risque d'envoyer du contexte. À réserver éventuellement à `session_idle`, avec
-un résumé agrégé (compteurs, nombre de fichiers) et jamais le texte des
-messages.
+**Piste différée : LLM léger facultatif (2026-12-29).** Par défaut, Tamago
+continue de parler avec ses phrases locales, sans configuration, sans réseau
+et sans coût. L'utilisateur pourrait choisir et configurer un modèle léger
+pour varier les répliques. Si le modèle est indisponible, la phrase locale
+prend le relais.
 
-Décisions à prendre : durée d'affichage (opencode-pets utilise 5 s), fréquence
-maximale (une bulle toutes les 10 s), retour à la ligne selon la largeur de la
-sidebar, mode muet persistant via `api.kv`.
+Le Cue et le caractère du Tamago pourraient suffire à personnaliser la
+réplique, sans lire les prompts ni les messages. La Bubble se dessine à
+partir du Cue et du texte, quelle que soit sa provenance. La refonte graphique
+ne change pas le corpus et n'introduit aucun appel à un modèle.
+
+Avant toute intégration, préciser dans une spec les données autorisées, le
+coût et la latence acceptables, et le traitement des réponses tardives. Un
+modèle distant demanderait de réexaminer explicitement la règle « pas de
+réseau » du projet.
 
 ### 1b. Réponse à la permission
 
