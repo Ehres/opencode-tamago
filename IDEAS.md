@@ -437,7 +437,10 @@ avec son contenu, sous une marge d'un quart du terminal. Reste ouvert :
   lignes à côté du sprite et défile avec le curseur, l'onglet donne la position.
   Le dialogue est `centered` (option de `api.ui.dialog.set`), ce qui rend le
   quart de marge aux terminaux bas ; la carte ne l'est pas encore.
-- **Des « Zzz » sur le sprite endormi.** Aujourd'hui une créature qui dort a les
+- ~~**Des « Zzz » sur le sprite endormi.**~~ **Fait le 2026-12-29**, au-dessus
+  du sprite et non dans le canvas, voir
+  `docs/superpowers/specs/2026-12-29-tamago-pixel-bubbles-design.md`. L'idée
+  d'origine : aujourd'hui une créature qui dort a les
   yeux fermés (`sleeping`) et un sprite assombri (`TINT` dans
   `view/sprite.tsx`), rien au-dessus de la tête. Un petit motif de Z en pixels,
   peint comme le cœur de la caresse au-dessus de l'ancre `head` (les cinq

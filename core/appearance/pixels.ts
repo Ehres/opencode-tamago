@@ -7,11 +7,14 @@ export const PIXEL_HEIGHT = SPRITE_HEIGHT * 2;
 /** What a pixel is: a colour of the Species' Palette, or something the engine paints. */
 export type Ink = number | "mark" | "badge" | "heart";
 
-/** One terminal cell: the pixel above and the pixel below, null where nothing is drawn. */
-export type Cell = { top: Ink | null; bottom: Ink | null };
+/**
+ * One terminal cell: the pixel above and the pixel below, null where nothing is drawn. A Bubble's
+ * cell may hold a letter instead, written over the colour of its bottom pixel.
+ */
+export type Cell<I = Ink> = { top: I | null; bottom: I | null; letter?: { char: string; ink: I } };
 
-/** SPRITE_HEIGHT rows of SPRITE_WIDTH cells. */
-export type Frame = readonly (readonly Cell[])[];
+/** Rows of cells: SPRITE_HEIGHT of SPRITE_WIDTH for a Sprite. */
+export type Frame<I = Ink> = readonly (readonly Cell<I>[])[];
 
 /** A rectangle of pixels inside a map: where the eyes go, or what moves. */
 export type Rect = { x: number; y: number; w: number; h: number };

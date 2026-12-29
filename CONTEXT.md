@@ -164,7 +164,9 @@ _Avoid_: trigger, reason
 
 **Bubble**:
 The phrase shown above the Sprite for a Cue, for a few seconds, in one
-OpenCode session.
+OpenCode session. Drawn in Pixels, in one of four styles the Cue decides:
+`biscuit` when the Tamago talks to you, `thought` when it muses, `shout`
+when it is startled, `party` when it celebrates.
 _Avoid_: speech, message, quip
 
 **Voice**:

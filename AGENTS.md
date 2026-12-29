@@ -51,7 +51,8 @@ come from the dotfiles repository, where this plugin was born, say `tamago` or
   Palette, written in hexadecimal in the Species file; `core/` may name a
   colour there, and a theme key for a Trait's mark
   (`core/appearance/marks.ts`'s `ThemeColor`), but it never resolves one to an
-  actual colour value — that happens once, in `view/`.
+  actual colour value — that happens once, in `view/`. A Bubble's colours are its
+  style's, in `core/appearance/bubble.ts`, on the same terms as a Palette.
 - `sprites.test.ts` checks four things beyond the map format: an anchor named
   by an Expression but absent from a Body, a Patch that runs off the canvas
   from its anchor, an Expression with no Look, and a head anchor with no room
@@ -104,11 +105,11 @@ come from the dotfiles repository, where this plugin was born, say `tamago` or
 ## Verify
 
 `pnpm test` runs `node --test` over core, the adapter and `scripts/__tests__`
-(the PNG importer and the eye tool): 530 tests, all passing.
+(the PNG importer and the eye tool): 534 tests, all passing.
 
 `bun test view shell` for the views and the shell (Bun compiles the Solid
 JSX; the frames are snapshots under `__snapshots__/`, and a changed snapshot
-is named in the commit): 45 tests, all passing.
+is named in the commit): 46 tests, all passing.
 
 The `DIALOG` test fixture is 33 rows tall: what the tallest card, four held
 Traits, needs beside a 16-row Sprite. OpenCode's `xlarge` dialog is as tall as

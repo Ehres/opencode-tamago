@@ -19,7 +19,8 @@ const UPPER = "▀";
 const LOWER = "▄";
 
 /** The whole rendering rule. A bg is set only under an opaque bottom pixel, so no rectangle ever shows. */
-export function glyphOf(cell: Cell): { glyph: string; fg: Ink | null; bg: Ink | null } {
+export function glyphOf<I>(cell: Cell<I>): { glyph: string; fg: I | null; bg: I | null } {
+  if (cell.letter !== undefined) return { glyph: cell.letter.char, fg: cell.letter.ink, bg: cell.bottom };
   if (cell.top !== null && cell.bottom !== null) {
     return cell.top === cell.bottom ? { glyph: FULL, fg: cell.top, bg: null } : { glyph: UPPER, fg: cell.top, bg: cell.bottom };
   }
@@ -60,7 +61,7 @@ function hex(color: RGBA): string {
 }
 
 /** A Frame as half-blocks, each Ink painted by `of`: the one place cells become spans. */
-function Pixels(props: { frame: Frame; of: (ink: Ink) => RGBA | undefined }): JSX.Element {
+export function Pixels<I>(props: { frame: Frame<I>; of: (ink: I) => RGBA | undefined }): JSX.Element {
   return (
     <box flexDirection="column" flexShrink={0}>
       <Index each={props.frame}>

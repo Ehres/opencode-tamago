@@ -153,9 +153,9 @@ mkdirSync(OUT, { recursive: true });
 await shoot(
   "sidebar",
   "Three creatures in the OpenCode sidebar: a cat at work, a frog asking for a permission, an owl asleep",
-  { width: SIDEBAR_WIDTH * 3, height: 20 },
+  { width: SIDEBAR_WIDTH * 3, height: 21 },
   () => (
-    <box flexDirection="row" height={20}>
+    <box flexDirection="row" height={21}>
       <Sidebar species="cat" stage="adult" activity="working" />
       <Sidebar species="frog" stage="adult" activity="waiting" says="Ribbit? May I?" />
       <Sidebar species="owl" stage="adult" activity="sleeping" />

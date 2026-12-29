@@ -88,7 +88,7 @@ test("a Bubble sits above the sprite; petting changes the drawn sprite", async (
     );
   const petted = await render(true);
   const notPetted = await render(false);
-  expect(petted).toContain("( May I? )");
+  expect(petted).toContain("May I?");
   expect(petted).not.toContain("needs you");
   expect(petted).not.toBe(notPetted);
   expect(petted).toMatchSnapshot();
@@ -114,4 +114,25 @@ test("a pending Draw changes the drawn sprite; none without one", async () => {
   );
   expect(withDraw).not.toBe(withoutDraw);
   expect(withDraw).toMatchSnapshot();
+});
+
+test("a sleeping creature wears its Z above it, until a pet or a Bubble takes their place", async () => {
+  const bubble: Bubble = { cue: "woke", text: "Already?", since: 0, until: 5_000 };
+  const render = (activity: "sleeping" | "idle", heart: boolean, said?: Bubble) =>
+    frame(
+      () => (
+        <ThemeProvider theme={TUI_THEME}>
+          <SidebarView name="Tamago" session={session(activity)} tamago={adult} clock={0} heart={heart} {...(said === undefined ? {} : { bubble: said })} />
+        </ThemeProvider>
+      ),
+      SIDEBAR,
+    );
+  const rows = (shown: string) => shown.split("\n").length;
+  const awake = rows(await render("idle", false));
+  const asleep = await render("sleeping", false);
+  expect(rows(asleep)).toBe(awake + 3);
+  expect(asleep).toMatchSnapshot();
+  expect(rows(await render("sleeping", true))).toBe(awake);
+  expect(await render("sleeping", false, bubble)).toContain("Already?");
+  expect(rows(await render("sleeping", false, bubble))).toBe(awake + 4);
 });

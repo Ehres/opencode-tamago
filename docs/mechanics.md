@@ -38,9 +38,11 @@ traits — falling back to `success` while no Trait is held.
 
 ## How it talks
 
-A three-line bubble appears above the sprite in the sidebar for about five
-seconds when something notable happens in the session on screen, its tail
-always pointing down at the head rather than at the sidebar's own centre.
+A bubble appears above the sprite in the sidebar for about five seconds when
+something notable happens in the session on screen, its tail pointing down at
+the head. Its shape says what the creature means: a biscuit when it talks to
+you, a thought when it muses, a jagged one when it is startled, a sparkling one
+when it celebrates.
 Phrases are local templates: no model, no network, and nothing read from
 prompts, messages, todo texts or diffs, only their counts.
 

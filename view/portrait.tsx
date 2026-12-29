@@ -1,21 +1,14 @@
 /** @jsxImportSource @opentui/solid */
 import type { ThemeColors } from "./theme.tsx";
-import type { RGBA } from "@opentui/core";
 import type { JSX } from "@opentui/solid";
-import { Show } from "solid-js";
-import { SPRITE_WIDTH } from "../core/appearance/pixels.ts";
 import type { Activity } from "../core/moment/session.ts";
 import type { Tamago } from "../core/tamago.ts";
 import { Sprite } from "./sprite.tsx";
 
-/** A drawn Bubble: borders in `border`, the phrase in `ink`, offset onto the head. */
-export type BubbleView = { top: string; text: string; bottom: string; border: RGBA; ink: RGBA; offset: number };
-
 /**
- * The Sprite, and a Bubble above it when there is one. The Sprite is centred
- * in `width` when given (a sidebar rule); without one it sits flush left, as
- * the card needs it. Without a Bubble the block does not exist, so the
- * footer keeps today's height.
+ * The Sprite, `margin` columns from the left, and what floats above it: a
+ * Bubble, or the Z of its sleep. Without either the block does not exist, so
+ * the footer keeps the Sprite's own height.
  */
 export function Portrait(props: {
   tamago: Tamago;
@@ -24,25 +17,13 @@ export function Portrait(props: {
   heart: boolean;
   theme: ThemeColors;
   badge: boolean;
-  width?: number;
-  bubble?: BubbleView;
+  margin: number;
+  above?: JSX.Element;
 }): JSX.Element {
-  /** Left margin that centres the 32-cell Sprite in `width`; 0 when there is no room or no width. */
-  const margin = () => Math.max(0, Math.floor(((props.width ?? SPRITE_WIDTH) - SPRITE_WIDTH) / 2));
   return (
     <box flexDirection="column">
-      <Show when={props.bubble}>
-        {(bubble) => (
-          <box flexDirection="column" paddingLeft={margin() + bubble().offset}>
-            <text fg={bubble().border}>{bubble().top}</text>
-            <text fg={bubble().border}>
-              ( <span style={{ fg: bubble().ink }}>{bubble().text}</span> )
-            </text>
-            <text fg={bubble().border}>{bubble().bottom}</text>
-          </box>
-        )}
-      </Show>
-      <box paddingLeft={margin()}>
+      {props.above}
+      <box paddingLeft={props.margin}>
         <Sprite
           tamago={props.tamago}
           activity={props.activity}
