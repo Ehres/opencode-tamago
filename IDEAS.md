@@ -2,11 +2,12 @@
 
 Brainstorm du 2026-09-11. Aucune de ces idées n'est engagée : ce fichier sert de
 backlog. Une idée retenue passe par un spec dans `docs/superpowers/specs/`
-avant implémentation.
+avant implémentation. Les specs antérieurs au 2026-09-21 n'ont pas été versionnés :
+leurs liens ci-dessous ne mènent à aucun fichier de ce dépôt.
 
 ## État des lieux
 
-Ce que Tamago fait aujourd'hui, relu le 2026-09-25 :
+Ce que Tamago fait aujourd'hui, relu le 2026-12-29 :
 
 - Sprite en pixels 32×32 par Species et par Stage, dessiné en demi-blocs
   (`▀ ▄ █`) (`core/appearance/sprites.ts`), 5 stades pilotés par le Growth,
@@ -19,12 +20,12 @@ Ce que Tamago fait aujourd'hui, relu le 2026-09-25 :
   `core/career/count.ts`), translator SDK → événements internes ciblés par
   session (`adapter/translate.ts`), persistance multi-instances avec lock et
   rename atomique (`adapter/store.ts`, `core/career/career.ts`).
-- Trois surfaces Solid : sidebar (`view/sidebar.tsx`, slot `sidebar_footer`),
+- Trois surfaces Solid : sidebar (`view/sidebar.tsx`, slot `sidebar.footer`),
   carte et bestiaire en dialogues (`view/card.tsx`, `view/bestiary.tsx`), sur les
   composants partagés `view/sprite.tsx`, `view/portrait.tsx`,
   `view/dialog.tsx` et le thème en contexte (`view/theme.tsx`). Un toast à
   chaque évolution.
-- Le shell ne fait que câbler (`index.tsx`) : miroir Window → signaux,
+- Le shell ne fait que câbler (`tui.tsx`) : miroir Window → signaux,
   boucles de tick et de flush, actions, dialogues, palette et slots vivent
   dans `shell/`, seule couche qui touche `api.*` et les timers.
 - 20 Species tirées à l'éclosion et stockées, chacune entière (Modifiers,
@@ -43,32 +44,32 @@ Ce que Tamago fait aujourd'hui, relu le 2026-09-25 :
 
 Compteurs persistés dans `Career` : sessions, prompts, tools par kind
 (read/edit/bash/other), filesEdited, errors, questions, plus hatchedAt,
-species, name (avec sa date) et picks (vide tant qu'aucun Milestone n'existe).
+species, name (avec sa date) et picks (le Trait gardé à chaque Milestone).
 
-## Ce que l'API OpenCode 1.18 offre et qu'on n'utilise pas
+## Ce que l'API OpenCode 2.7 offre et qu'on n'utilise pas
 
-Source : `@opencode-ai/plugin/dist/tui.d.ts` et `@opencode-ai/sdk` v2. Relu le
-2026-09-19 : ce qui a servi depuis a quitté la liste.
+Source : `@opencode/plugin/dist/tui/context.d.ts` et les événements de
+`@opencode/client`. Relu le 2026-12-29. Les idées plus bas citent parfois
+l'API d'OpenCode 1 : cette section fait foi.
 
-- `api.state.session` : `todo(id)`, `diff(id)` (fichiers modifiés avec
-  additions/deletions), `status(id)`, `permission(id)`, `question(id)`,
-  `messages(id)`. Permet de réagir à l'état de session sans lire le contenu
-  des prompts. Seul `get(id)` sert aujourd'hui, pour le parent d'une session
-  et le dossier du footer.
-- `api.ui.DialogAlert` et `DialogSelect` : écrans modaux encore inutilisés ;
-  `DialogConfirm` (hatch), `DialogPrompt` (rename) et la stack `api.ui.dialog`
-  servent déjà.
-- `api.attention.notify` et `api.attention.soundboard.registerPack` :
-  notifications système et sons personnalisés.
-- `api.keymap.registerLayer` sert pour les commandes de la palette, mais
-  aucune liaison clavier (`bindings`) n'est posée.
-- Slots non utilisés : `session_prompt_right`, `home_prompt_right`,
-  `sidebar_content`, `app_bottom`, `home_footer`.
-- Événements SDK intéressants non souscrits :
-  `session.next.reasoning.started/ended`, `session.next.step.failed`,
-  `vcs.branch.updated`, `lsp.updated`, `file.watcher.updated`. Les autres de
-  la liste d'origine (`todo.updated`, `session.diff`, `session.compacted`,
-  `session.next.retried`, `question.asked`) sont souscrits depuis.
+- `api.data.session` : `status(id)`, `permission.list(id)`, `form.list(id)`,
+  `cost(id)`, `message.list(id)`. Permet de réagir à l'état de session sans
+  lire le contenu des prompts. Seul `get(id)` sert aujourd'hui, pour le parent
+  d'une session.
+- `api.ui.dialog.alert` : seul dialogue encore inutilisé ; `confirm` (hatch),
+  `prompt` (rename) et `select` (choix d'un Trait, Language) servent déjà.
+- `api.attention.notify` : notification système et son, parmi six sons nommés
+  (`default`, `question`, `permission`, `error`, `done`, `subagent_done`).
+  Les types n'exposent plus de quoi enregistrer un pack de sons.
+- `api.keymap.layer` sert pour les commandes de la palette, mais aucune
+  touche (`bind`) ni commande slash (`slash`) n'est posée.
+- `api.ui.panel` et le slot `session.panel` : un panneau à côté de la session.
+- Slots non utilisés : `app`, `home.footer`, `home.footer.status`,
+  `prompt.footer` et ses deux enfants, `session.composer.top`,
+  `sidebar.content`.
+- Événements intéressants non souscrits : `session.reasoning.started/ended`,
+  `session.step.failed`. La liste des souscrits est `SUBSCRIBED`, dans
+  `adapter/translate.ts`.
 
 ## Idées
 
@@ -250,6 +251,9 @@ du seul toast. Une animation d'éclosion au premier lancement.
 demanderait d'abord une surface pour l'accueillir.
 
 ### 9. Sons et notifications
+
+**À revoir** : l'API 2.7 n'a plus de `registerPack`, seulement six sons nommés
+par `api.attention.notify`. L'idée d'origine :
 
 `api.attention.soundboard.registerPack` permet un pack : bip d'éclosion, cri à
 l'erreur, ronflement à l'endormissement. À limiter à l'évolution et à
