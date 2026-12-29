@@ -1,7 +1,25 @@
 # AGENTS.md — opencode-tamago
 
-Shared TypeScript rules and the toolchain landmine live in the repository
-AGENTS.md. Vocabulary lives in `CONTEXT.md`; use those terms.
+An OpenCode 2 plugin, loaded from source without a build step. Vocabulary lives
+in `CONTEXT.md`; use those terms.
+
+## TypeScript
+
+- Node and Bun strip types, they never check them: `tsc --noEmit` is the gate.
+  `erasableSyntaxOnly` forbids `enum`, `namespace` and constructor parameter
+  properties.
+- `import type` for every type-only import, and an explicit `.ts` or `.tsx`
+  extension on every relative import: Node needs it to resolve the file.
+- No runtime dependency. OpenCode provides its SDK, OpenTUI and Solid; the
+  devDependencies only serve the editor, the tests and `tsc`, and are pinned to
+  the OpenCode release the plugin was tested with.
+
+## Commits
+
+Angular format, `type(scope): description`, lowercase, imperative, no trailing
+period. The scope is the area touched: `sprites`, `bestiary`, `ci`… Commits that
+come from the dotfiles repository, where this plugin was born, say `tamago` or
+`opencode`.
 
 ## Rules
 

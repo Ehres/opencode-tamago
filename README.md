@@ -14,9 +14,20 @@ when something fails and recovers a few seconds later.
 
 ## Install
 
-The plugin is a local folder loaded by OpenCode 2 without a build step. OpenCode
-discovers it under `.config/opencode/plugin/tamago/`, with no config entry: it
-loads `index.ts` in the background service, where tamago does nothing, and
+The plugin is a local folder loaded by OpenCode 2 without a build step. Clone it
+anywhere:
+
+```sh
+git clone https://github.com/Ehres/opencode-tamago.git
+```
+
+then add its absolute path to `plugins` in `~/.config/opencode/opencode.jsonc`:
+
+```jsonc
+"plugins": ["/absolute/path/to/opencode-tamago"]
+```
+
+OpenCode loads `index.ts` in the background service, where tamago does nothing, and
 `tui.tsx` in the terminal, where it lives. The devDependencies give the editor
 and the tests OpenCode's own types and OpenTUI; at runtime OpenCode provides
 both.
@@ -304,17 +315,14 @@ consecutive failures shows a single error toast pointing at `error.log`.
 
 ## Development
 
-Types are installed locally in this directory only. Never run a package
-manager in `.config/opencode` itself: it breaks the LSPs.
-
 ```sh
-pnpm install --ignore-workspace   # types for the editor and tsc, nothing at runtime
+pnpm install                      # types for the editor and tsc, nothing at runtime
 pnpm test                         # core, the adapter and the PNG importer's scripts/__tests__
 bun test view shell               # view snapshots (Bun compiles the Solid JSX)
 ./node_modules/.bin/tsc --noEmit
 ```
 
-`scripts/doctor.sh` at the repository root runs all three checks. The views are
+CI runs all three checks on every push and pull request. The views are
 snapshot-tested headless under Bun; the adapter and the colors are verified by
 launching OpenCode: open two instances side by side, run some tools in one,
 and watch the other's XP follow.
